@@ -1,50 +1,142 @@
-# Welcome to your Expo app 👋
+# 🚀 Space Escape Runner
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A simple 2D arcade-style game built with **React Native** and **Expo**. Navigate a spaceship left and right to dodge falling asteroids, rack up points, and try to beat your personal high score — all without a single image asset, using pure React Native Views for the graphics.
 
-## Get started
+---
 
-1. Install dependencies
+## 📱 Preview
 
-   ```bash
-   npm install
-   ```
+> *(Add a screenshot or screen recording of your game here once you have one — drag an image into this section on GitHub, or link it like below)*
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+![Gameplay Screenshot](./assets/screenshot.png)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## ✨ Features
 
-To learn more about developing your project with Expo, look at the following resources:
+- 🎮 **Real-time gameplay** with a custom game loop
+- 🪐 **Multiple falling asteroids** with randomized speed and spawn position
+- 🛰️ **Custom-drawn spaceship & asteroids** — built entirely from React Native `View` shapes, no images
+- 💥 **Collision detection** using AABB (Axis-Aligned Bounding Box) logic
+- 🏆 **Persistent high score** saved locally on-device with AsyncStorage
+- 🎨 **Smooth animations** for ship movement and UI elements (React Native `Animated` API)
+- 🌌 **Gradient background** and modern, polished UI
+- 🔄 **Restart / Play Again** flow with full state reset
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## 🛠️ Tech Stack
 
-Join our community of developers creating universal apps.
+| Category | Technology |
+|---|---|
+| Framework | [React Native](https://reactnative.dev/) |
+| Platform | [Expo](https://expo.dev/) (Expo Router) |
+| Language | TypeScript |
+| Local Storage | `@react-native-async-storage/async-storage` |
+| Animations | React Native `Animated` API |
+| UI | `expo-linear-gradient` |
+| Build/Deploy | EAS Build (Android APK/AAB) |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+## 📂 Project Structure
+
+```
+SpaceX/
+├── app/
+│   └── (tabs)/
+│       └── index.tsx      # Main game screen — UI, game loop, logic
+├── assets/                # App icons, images (if any)
+├── components/            # Reusable components
+├── constants/             # Shared constant values
+├── hooks/                 # Custom React hooks
+├── app.json               # Expo app configuration
+├── package.json
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (LTS version)
+- [Expo Go](https://expo.dev/go) app installed on your phone (for testing)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/SpaceX.git
+
+# Navigate into the project folder
+cd SpaceX
+
+# Install dependencies
+npm install
+```
+
+### Running the App
+
+```bash
+npx expo start
+```
+
+Scan the QR code shown in your terminal using the **Expo Go** app (Android) or your **Camera app** (iOS) to run it on your phone.
+
+---
+
+## 🎮 How to Play
+
+1. Tap **Start Game**
+2. Use the **◀ Left** and **Right ▶** buttons to move your spaceship
+3. Dodge the falling asteroids — each successful dodge adds to your score
+4. Colliding with an asteroid ends the game and shows your final score
+5. Beat your **High Score** to have it saved automatically for next time
+
+---
+
+## 📦 Building for Android
+
+This project uses **EAS Build** to generate installable Android builds.
+
+```bash
+# Install EAS CLI globally
+npm install -g eas-cli
+
+# Log in to your Expo account
+eas login
+
+# Configure the project for EAS
+eas build:configure
+
+# Build an APK (for direct testing/sharing)
+eas build --platform android --profile preview
+
+# Build an AAB (for Google Play Store submission)
+eas build --platform android --profile production
+```
+
+---
+
+## 🔮 Future Improvements
+
+- [ ] Swipe-based controls in addition to buttons
+- [ ] Increasing difficulty as score rises
+- [ ] Sound effects and background music
+- [ ] Power-ups (shields, slow-motion, etc.)
+- [ ] Global leaderboard using a backend service
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+## 🙋‍♀️ Author
+
+Built as a learning project to practice React Native fundamentals — state management, animations, game loops, and mobile deployment with Expo/EAS.
